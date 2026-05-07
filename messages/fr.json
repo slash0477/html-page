@@ -1,0 +1,35 @@
+{
+  "Index": {
+    "title": "Espace de travail de rendement des cultures",
+    "description": "Gérez vos investissements agricoles en Algérie",
+    "getStarted": "Commencer",
+    "dashboard": "Tableau de bord",
+    "projects": "Projets"
+  },
+  "Common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "Project": {
+    "new": "Nouveau Projet d'Investissement",
+    "name": "Nom du Projet",
+    "type": "Type de Production",
+    "location": "Localisation (Lien Google Maps)",
+    "soilSource": "Source des données du sol",
+    "analyze": "Analyser les données pédoclimatiques",
+    "analyzing": "Analyse en cours...",
+    "summary": "Résumé Pédoclimatique",
+    "waiting": "En attente des coordonnées de localisation...",
+    "crop": "Cultures (Maraîchage/Céréales)",
+    "sheep": "Brebis de production",
+    "ph": "pH du Sol",
+    "nitrogen": "Azote (N)",
+    "clay": "Argile",
+    "sand": "Sable",
+    "organicMatter": "Matière Organique",
+    "progression": "Progression du Projet",
+    "expectedProfit": "Part de Profit Attendue"
+  }
+}

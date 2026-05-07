@@ -1,0 +1,103 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  INVESTOR
+}
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ProductionType {
+  CROP
+  SHEEP
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  role          UserRole  @default(INVESTOR)
+  projects      Project[] @relation("ProjectInvestors")
+  managedProjects Project[] @relation("ProjectManager")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Project {
+  id                String         @id @default(cuid())
+  name              String
+  description       String?
+  status            ProjectStatus  @default(PLANNING)
+  productionType    ProductionType
+  locationUrl       String?        // Google Maps link
+  latitude          Float?
+  longitude         Float?
+
+  // Pedoclimatic Data
+  soilData          Json?          // Stores pH, NPK, Salinity, etc.
+  soilDataSource    String?        // "SoilGrids" or "iSDAsoil"
+
+  // Financials
+  capex             CapexItem[]
+  opex              OpexItem[]
+
+  // Timeline
+  milestones        Milestone[]
+
+  // Relations
+  investors         User[]         @relation("ProjectInvestors")
+  manager           User           @relation("ProjectManager", fields: [managerId], references: [id])
+  managerId         String
+
+  farmerInCharge    String?
+
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+}
+
+model CapexItem {
+  id          String   @id @default(cuid())
+  name        String
+  amount      Float
+  category    String?
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   String
+  date        DateTime @default(now())
+}
+
+model OpexItem {
+  id          String   @id @default(cuid())
+  name        String
+  amount      Float
+  category    String?
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   String
+  date        DateTime @default(now())
+}
+
+model Milestone {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  status      String   // e.g., "PENDING", "IN_PROGRESS", "COMPLETED"
+  order       Int      @default(0)
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   String
+  targetDate  DateTime?
+  completedAt DateTime?
+}

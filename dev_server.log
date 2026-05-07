@@ -1,0 +1,26 @@
+
+> crop-workspace@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.1.0
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.1s
+ ○ Compiling /src/middleware ...
+ ✓ Compiled /src/middleware in 1054ms (114 modules)
+ ○ Compiling /[locale]/dashboard/projects/new ...
+ ✓ Compiled /[locale]/dashboard/projects/new in 6.5s (824 modules)
+ GET /fr/dashboard/projects/new 200 in 8276ms
+ GET /ar/dashboard/projects/new 200 in 87ms
+ ○ Compiling /[locale]/investor/projects/[id] ...
+ ✓ Compiled /[locale]/investor/projects/[id] in 983ms (843 modules)
+ GET /ar/dashboard/projects/new 200 in 122ms
+ GET /fr/investor/projects/test-id 200 in 2698ms
+ GET /fr/investor/projects/test-id 200 in 73ms
+ GET /fr/dashboard/projects/new 200 in 92ms
+ GET /ar/dashboard/projects/new 200 in 113ms
+ GET /fr/investor/projects/test-id 200 in 111ms
+ ✓ Compiled in 369ms (337 modules)
